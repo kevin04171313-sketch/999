@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 관객 마술 연습</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1c1c1c; color: #fff; text-align: center; padding: 10px; }
+        video { width: 100%; max-width: 400px; border: 3px solid #fff; border-radius: 10px; }
+        #feedback { margin-top: 15px; font-size: 1.1em; min-height: 50px; }
+        #reaction { font-size: 2em; margin-top: 10px; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); }
+        button { padding: 10px 20px; font-size: 1em; margin-top: 10px; border: none; border-radius: 5px; cursor: pointer; }
+        input { padding: 8px; width: 200px; margin-top: 10px; border-radius: 5px; border: none; }
+        #cameraContainer { position: relative; display: inline-block; }
+    </style>
+</head>
+<body>
+    <h1>AI 관객 마술 연습 (테스트용)</h1>
+
+    <div id="cameraContainer">
+        <video id="video" autoplay playsinline></video>
+        <div id="reaction">🤔</div>
+    </div>
+
+    <div>
+        <label>마술 지시 입력:</label><br>
+        <input type="text" id="commandInput" placeholder="예: 카드 한 장 골라">
+        <button onclick="sendCommand()">지시 보내기</button>
+    </div>
+
+    <div id="feedback"></div>
+
+    <script>
+        // --- 카메라 연결 ---
+        const video = document.getElementById('video');
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false })
+            .then(stream => { video.srcObject = stream; })
+            .catch(err => { alert('카메라 연결 실패: ' + err); });
+
+        // --- 테스트용 AI 관객 반응 함수 ---
+        function simulateAI(command) {
+            const reactions = ["😮", "🤔", "😲", "😕", "😂"];
+            const feedbacks = [
+                "좋아요! 반응이 자연스럽네요.",
+                "포스 타이밍이 조금 빠른 것 같아요.",
+                "관객 시선 유도가 아주 좋습니다!",
+                "마지막 동작이 살짝 급했어요.",
+                "완벽합니다! 관객이 놀랐어요."
+            ];
+
+            // 무작위 반응 선택
+            let reaction = reactions[Math.floor(Math.random() * reactions.length)];
+            let feedback = feedbacks[Math.floor(Math.random() * feedbacks.length)];
+
+            // 반응 표시
+            const reactionDiv = document.getElementById('reaction');
+            reactionDiv.innerText = reaction;
+
+            // 피드백 표시 (딜레이)
+            setTimeout(() => {
+                document.getElementById('feedback').innerText = "AI 관객 피드백: " + feedback;
+            }, 1000);
+        }
+
+        // --- 지시 보내기 ---
+        function sendCommand() {
+            const command = document.getElementById('commandInput').value.trim();
+            if(command === "") return alert("지시를 입력해주세요!");
+            simulateAI(command);
+            document.getElementById('commandInput').value = "";
+        }
+    </script>
+</body>
+</html>
